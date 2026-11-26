@@ -3,12 +3,12 @@
 import { idrShort, escapeHtml } from './format.js';
 
 // Vertical bars: [{label, value, color}]. Values are shown as Rp short labels.
-export function barChart(items, { height = 220, width = 640 } = {}) {
+export function barChart(items, { height = 230, width = 640 } = {}) {
   const max = Math.max(1, ...items.map((i) => i.value));
   const n = items.length;
   const gap = 14;
   const bw = Math.max(18, (width - gap * (n + 1)) / n);
-  const plotH = height - 52;
+  const plotH = height - 58;
   let bars = '';
   let labels = '';
   items.forEach((item, i) => {
@@ -17,19 +17,19 @@ export function barChart(items, { height = 220, width = 640 } = {}) {
     const y = 26 + (plotH - h);
     bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${item.color}"><title>${escapeHtml(item.label)}: ${idrShort(item.value)}</title></rect>`;
     bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" fill="#1c2b26">${idrShort(item.value)}</text>`;
-    labels += `<text x="${(x + bw / 2).toFixed(1)}" y="${(height - 22).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#5b6f66">${escapeHtml(item.label)}</text>`;
+    labels += `<text x="${(x + bw / 2).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#5b6f66">${escapeHtml(item.label)}</text>`;
   });
   return `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Grafik batang">${bars}${labels}</svg>`;
 }
 
 // Grouped bars (two series per label) for income vs expense trends.
-export function groupedBarChart(items, { height = 230, width = 640 } = {}) {
+export function groupedBarChart(items, { height = 240, width = 640 } = {}) {
   const max = Math.max(1, ...items.flatMap((i) => [i.a, i.b]));
   const n = items.length;
   const gap = 18;
   const groupW = (width - gap * (n + 1)) / n;
   const bw = Math.max(12, (groupW - 6) / 2);
-  const plotH = height - 52;
+  const plotH = height - 58;
   let out = '';
   items.forEach((item, i) => {
     const x0 = gap + i * (groupW + gap);
@@ -43,7 +43,7 @@ export function groupedBarChart(items, { height = 230, width = 640 } = {}) {
       const y = 26 + (plotH - h);
       out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${p.color}"><title>${escapeHtml(item.label)}: ${idrShort(p.v)}</title></rect>`;
     });
-    out += `<text x="${(x0 + groupW / 2).toFixed(1)}" y="${(height - 22).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#5b6f66">${escapeHtml(item.label)}</text>`;
+    out += `<text x="${(x0 + groupW / 2).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#5b6f66">${escapeHtml(item.label)}</text>`;
   });
   return `<svg viewBox="0 0 ${width} ${height}" width="100%" role="img" aria-label="Grafik pemasukan dan pengeluaran">${out}</svg>`;
 }
