@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnggaranKita — Anggaran Rumah Tangga Keluarga Santoso</title>
+<meta name="description" content="AnggaranKita: dasbor anggaran rumah tangga — pantau pemasukan, pengeluaran, tabungan, dan tujuan menabung keluarga dalam satu tempat.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">◈</span>
+    <span class="brand-name">AnggaranKita</span>
+    <span class="brand-sub">Keluarga Santoso · November 2026</span>
+  </a>
+  <nav class="mainnav" aria-label="Navigasi utama">
+    <a href="#/" data-route="">Dasbor</a>
+    <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+    <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+    <a href="#/tujuan" data-route="tujuan">Tujuan Menabung</a>
+    <a href="#/laporan" data-route="laporan">Laporan</a>
+    <a href="#/kalkulator" data-route="kalkulator">Kalkulator 50/30/20</a>
+  </nav>
+  <button id="reset-data" class="btn btn-ghost" type="button" title="Kembalikan data contoh awal">Reset data contoh</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="footer">
+  <p>AnggaranKita — dibuat untuk keluarga Indonesia yang ingin keuangannya rapi. Data contoh tersimpan di peramban Anda; tidak ada data yang dikirim ke mana pun.</p>
+  <p><a href="#/">Dasbor</a> · <a href="#/anggaran">Anggaran</a> · <a href="#/transaksi">Transaksi</a> · <a href="#/tujuan">Tujuan Menabung</a> · <a href="#/laporan">Laporan</a> · <a href="#/kalkulator">Kalkulator 50/30/20</a></p>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

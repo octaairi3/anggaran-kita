@@ -1,0 +1,6 @@
+[
+  { "file": "1-dasbor.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-anggaran.jpg", "path": "#/anggaran", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-laporan.jpg", "path": "#/laporan", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-dasbor-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+]
