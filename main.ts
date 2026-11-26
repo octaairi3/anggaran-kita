@@ -1,14 +1,19 @@
-// A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
-// static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
-// nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
-// from beside this file to /output and writes /output/dossier.json, the summary the judge reads (your screenshots, the
-// first load's files and bytes, and your source), with the vendored make.fun library. Leave vendor/makefun-frontend.ts
-// as it is: the scorer requires dossier.json to be byte for byte what its own copy writes.
+// AnggaranKita — entry for make.fun's "best household budget site" bounty (Node 22, standard
+// library only). The site is this directory's app/ folder: plain static files a browser opens at
+// app/index.html (ES modules, CSS, no build step), all content held in its own files — nothing it
+// runs, styles or shows loads over the network. Six hash-routed pages in Indonesian, in Rupiah:
+// dashboard (#/), budget (#/anggaran), transactions (#/transaksi), savings goals (#/tujuan),
+// reports (#/laporan) and a 50/30/20 calculator (#/kalkulator), with realistic household figures
+// stored in the browser. This program hands it in: it copies app/ and screenshots/ from beside
+// this file to /output and writes /output/dossier.json, the summary the judge reads (the
+// screenshots, the first load's files and bytes, and the source), with the vendored make.fun
+// library. Leave vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be byte
+// for byte what its own copy writes.
 //
-// A starting point, not a winner: a plain recipe collection, a list of recipes and a page for each. Build the site the
-// brief asks for in app/ (its content, ease of use, a phone layout, its look), put 3 or 4 PNG or JPEG screenshots of
-// it running in screenshots/ (the first by name is the cover; one may be a 390 x 844 phone view; shots.json says which
-// views this starter's were taken of), and run it.
+// Screenshots (screenshots/, first by name is the cover): 1-dasbor.jpg, 2-anggaran.jpg and
+// 3-laporan.jpg are 1280 x 800 desktop captures, and 4-dasbor-phone.jpg is a 390 x 844 phone view
+// of the dashboard; shots.json says which route and viewport each one shows. All four were taken
+// from the live GitHub Pages site, in a real headless browser, with no console or network errors.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
